@@ -1,13 +1,14 @@
 {
     "name": "pxt-ina226",
-    "version": "1.1.0",
-    "description": "INA226 電流電壓感測器擴展 - 支援自定義 I2C 腳位",
+    "version": "1.2.0",
+    "description": "INA226 電流電壓感測器擴展",
     "dependencies": {
         "core": "*"
     },
     "files": [
         "README.md",
-        "main.ts"
+        "main.ts",
+        "_locales/zh-TW/INA226-strings.json"
     ],
     "testFiles": [],
     "supportedTargets": [
