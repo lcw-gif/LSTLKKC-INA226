@@ -172,13 +172,13 @@ namespace INA226 {
      * @param scl SCL 時鐘腳位
      */
     //% blockId=ina226_set_pins
-    //% block="set I2C pins SDA $sda SCL $scl"
+    //% block="設定 I2C 腳位 SDA $sda SCL $scl"
     //% sda.defl=DigitalPin.P1
     //% scl.defl=DigitalPin.P2
     //% sda.fieldEditor="gridpicker"
     //% scl.fieldEditor="gridpicker"
     //% weight=100
-    //% group="Setup"
+    //% group="設定"
     export function setPins(sda: DigitalPin, scl: DigitalPin): void {
         sdaPin = sda
         sclPin = scl
@@ -188,12 +188,12 @@ namespace INA226 {
     }
 
     /**
-     * 使用預設 I2C 腳位
+     * 使用預設 I2C 腳位 (P19/P20)
      */
     //% blockId=ina226_use_default_pins
-    //% block="use default I2C pins"
+    //% block="使用預設 I2C 腳位"
     //% weight=99
-    //% group="Setup"
+    //% group="設定"
     export function useDefaultPins(): void {
         useCustomPins = false
     }
@@ -204,12 +204,12 @@ namespace INA226 {
      * @param addr I2C 地址
      */
     //% blockId=ina226_init
-    //% block="initialize INA226 shunt $shunt ohm || address $addr"
+    //% block="初始化 INA226 分流電阻 $shunt 歐姆 || I2C地址 $addr"
     //% shunt.defl=0.1
     //% addr.defl=0x40
     //% expandableArgumentMode="enabled"
     //% weight=98
-    //% group="Setup"
+    //% group="設定"
     export function init(shunt: number = 0.1, addr: number = 0x40): void {
         shuntResistor = shunt
         i2cAddr = addr
@@ -223,9 +223,9 @@ namespace INA226 {
      * 讀取匯流排電壓
      */
     //% blockId=ina226_voltage
-    //% block="voltage (V)"
+    //% block="電壓 (V)"
     //% weight=90
-    //% group="Read"
+    //% group="讀取"
     export function voltage(): number {
         if (!initialized) init()
         let raw = readRegister(REG_BUS_VOLTAGE)
@@ -236,9 +236,9 @@ namespace INA226 {
      * 讀取分流電壓
      */
     //% blockId=ina226_shunt_voltage
-    //% block="shunt voltage (mV)"
+    //% block="分流電壓 (mV)"
     //% weight=85
-    //% group="Read"
+    //% group="讀取"
     export function shuntVoltage(): number {
         if (!initialized) init()
         let raw = readRegister(REG_SHUNT_VOLTAGE)
@@ -250,9 +250,9 @@ namespace INA226 {
      * 讀取電流
      */
     //% blockId=ina226_current
-    //% block="current (mA)"
+    //% block="電流 (mA)"
     //% weight=80
-    //% group="Read"
+    //% group="讀取"
     export function current(): number {
         if (!initialized) init()
         let raw = readRegister(REG_CURRENT)
@@ -264,9 +264,9 @@ namespace INA226 {
      * 計算電阻
      */
     //% blockId=ina226_resistance
-    //% block="resistance (Ω)"
+    //% block="電阻 (Ω)"
     //% weight=70
-    //% group="Read"
+    //% group="讀取"
     export function resistance(): number {
         let v = voltage()
         let i = current()
@@ -279,9 +279,9 @@ namespace INA226 {
      * 讀取功率
      */
     //% blockId=ina226_power
-    //% block="power (mW)"
+    //% block="功率 (mW)"
     //% weight=75
-    //% group="Read"
+    //% group="讀取"
     export function power(): number {
         if (!initialized) init()
         let raw = readRegister(REG_POWER)
@@ -292,9 +292,9 @@ namespace INA226 {
      * 檢查感測器連接
      */
     //% blockId=ina226_is_connected
-    //% block="INA226 is connected"
+    //% block="INA226 已連接"
     //% weight=60
-    //% group="Utility"
+    //% group="工具"
     export function isConnected(): boolean {
         let config = readRegister(REG_CONFIG)
         return config != 0 && config != 0xFFFF
@@ -304,12 +304,27 @@ namespace INA226 {
      * 重置感測器
      */
     //% blockId=ina226_reset
-    //% block="reset INA226"
+    //% block="重置 INA226"
     //% weight=50
-    //% group="Utility"
+    //% group="工具"
     export function reset(): void {
         writeRegister(REG_CONFIG, 0x8000)
         basic.pause(10)
         initialized = false
+    }
+
+    /**
+     * 讀取所有數值
+     */
+    //% blockId=ina226_read_all
+    //% block="讀取所有數值"
+    //% weight=65
+    //% group="讀取"
+    export function readAll(): string {
+        let v = voltage()
+        let i = current()
+        let r = resistance()
+        let p = power()
+        return "V:" + v + " I:" + i + " R:" + r + " P:" + p
     }
 }
