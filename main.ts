@@ -1,10 +1,9 @@
 /**
- * INA226 電流電壓感測器擴展
- * 支援自定義 I2C 腳位
+ * INA226 Current/Voltage Sensor Extension
+ * Supports custom I2C pins
  */
 //% weight=100 color=#00A654 icon="\uf0e7" block="INA226"
 namespace INA226 {
-    // INA226 暫存器地址
     const REG_CONFIG = 0x00
     const REG_SHUNT_VOLTAGE = 0x01
     const REG_BUS_VOLTAGE = 0x02
@@ -12,33 +11,19 @@ namespace INA226 {
     const REG_CURRENT = 0x04
     const REG_CALIBRATION = 0x05
 
-    // 預設 I2C 地址
     let i2cAddr = 0x40
-    
-    // 分流電阻值（歐姆）
     let shuntResistor = 0.1
-    
-    // 校準值
     let calibrationValue = 0
-    
-    // 是否已初始化
     let initialized = false
 
-    // 自定義 I2C 腳位
     let sdaPin: DigitalPin = DigitalPin.P20
     let sclPin: DigitalPin = DigitalPin.P19
     let useCustomPins = false
 
-    /**
-     * 軟體 I2C - 延遲
-     */
     function i2cDelay(): void {
         control.waitMicros(5)
     }
 
-    /**
-     * 軟體 I2C - 開始信號
-     */
     function i2cStart(): void {
         pins.digitalWritePin(sdaPin, 1)
         pins.digitalWritePin(sclPin, 1)
@@ -49,9 +34,6 @@ namespace INA226 {
         i2cDelay()
     }
 
-    /**
-     * 軟體 I2C - 停止信號
-     */
     function i2cStop(): void {
         pins.digitalWritePin(sdaPin, 0)
         pins.digitalWritePin(sclPin, 1)
@@ -60,9 +42,6 @@ namespace INA226 {
         i2cDelay()
     }
 
-    /**
-     * 軟體 I2C - 寫入一個位元組
-     */
     function i2cWriteByte(byte: number): boolean {
         for (let i = 0; i < 8; i++) {
             if ((byte & 0x80) != 0) {
@@ -78,7 +57,6 @@ namespace INA226 {
             i2cDelay()
         }
         
-        // 讀取 ACK
         pins.setPull(sdaPin, PinPullMode.PullUp)
         pins.digitalWritePin(sclPin, 1)
         i2cDelay()
@@ -90,9 +68,6 @@ namespace INA226 {
         return ack == 0
     }
 
-    /**
-     * 軟體 I2C - 讀取一個位元組
-     */
     function i2cReadByte(sendAck: boolean): number {
         let byte = 0
         pins.setPull(sdaPin, PinPullMode.PullUp)
@@ -108,7 +83,6 @@ namespace INA226 {
             i2cDelay()
         }
         
-        // 發送 ACK 或 NACK
         pins.setPull(sdaPin, PinPullMode.PullNone)
         if (sendAck) {
             pins.digitalWritePin(sdaPin, 0)
@@ -123,9 +97,6 @@ namespace INA226 {
         return byte
     }
 
-    /**
-     * 寫入暫存器（支援自定義腳位）
-     */
     function writeRegister(reg: number, value: number): void {
         if (useCustomPins) {
             i2cStart()
@@ -143,9 +114,6 @@ namespace INA226 {
         }
     }
 
-    /**
-     * 讀取暫存器（支援自定義腳位）
-     */
     function readRegister(reg: number): number {
         if (useCustomPins) {
             i2cStart()
@@ -167,18 +135,18 @@ namespace INA226 {
     }
 
     /**
-     * 設定自定義 I2C 腳位
-     * @param sda SDA 數據腳位
-     * @param scl SCL 時鐘腳位
+     * Set custom I2C pins
+     * @param sda SDA data pin
+     * @param scl SCL clock pin
      */
     //% blockId=ina226_set_pins
-    //% block="設定 I2C 腳位 SDA $sda SCL $scl"
+    //% block="set I2C pins SDA $sda SCL $scl"
     //% sda.defl=DigitalPin.P1
     //% scl.defl=DigitalPin.P2
     //% sda.fieldEditor="gridpicker"
     //% scl.fieldEditor="gridpicker"
     //% weight=100
-    //% group="設定"
+    //% group="Setup"
     export function setPins(sda: DigitalPin, scl: DigitalPin): void {
         sdaPin = sda
         sclPin = scl
@@ -188,28 +156,28 @@ namespace INA226 {
     }
 
     /**
-     * 使用預設 I2C 腳位 (P19/P20)
+     * Use default I2C pins (P19/P20)
      */
     //% blockId=ina226_use_default_pins
-    //% block="使用預設 I2C 腳位"
+    //% block="use default I2C pins"
     //% weight=99
-    //% group="設定"
+    //% group="Setup"
     export function useDefaultPins(): void {
         useCustomPins = false
     }
 
     /**
-     * 初始化 INA226 感測器
-     * @param shunt 分流電阻值（歐姆）
-     * @param addr I2C 地址
+     * Initialize INA226 sensor
+     * @param shunt Shunt resistor value in ohms
+     * @param addr I2C address
      */
     //% blockId=ina226_init
-    //% block="初始化 INA226 分流電阻 $shunt 歐姆 || I2C地址 $addr"
+    //% block="initialize INA226 shunt $shunt ohm || address $addr"
     //% shunt.defl=0.1
     //% addr.defl=0x40
     //% expandableArgumentMode="enabled"
     //% weight=98
-    //% group="設定"
+    //% group="Setup"
     export function init(shunt: number = 0.1, addr: number = 0x40): void {
         shuntResistor = shunt
         i2cAddr = addr
@@ -220,12 +188,12 @@ namespace INA226 {
     }
 
     /**
-     * 讀取匯流排電壓
+     * Read bus voltage
      */
     //% blockId=ina226_voltage
-    //% block="電壓 (V)"
+    //% block="voltage (V)"
     //% weight=90
-    //% group="讀取"
+    //% group="Read"
     export function voltage(): number {
         if (!initialized) init()
         let raw = readRegister(REG_BUS_VOLTAGE)
@@ -233,12 +201,12 @@ namespace INA226 {
     }
 
     /**
-     * 讀取分流電壓
+     * Read shunt voltage
      */
     //% blockId=ina226_shunt_voltage
-    //% block="分流電壓 (mV)"
+    //% block="shunt voltage (mV)"
     //% weight=85
-    //% group="讀取"
+    //% group="Read"
     export function shuntVoltage(): number {
         if (!initialized) init()
         let raw = readRegister(REG_SHUNT_VOLTAGE)
@@ -247,12 +215,12 @@ namespace INA226 {
     }
 
     /**
-     * 讀取電流
+     * Read current
      */
     //% blockId=ina226_current
-    //% block="電流 (mA)"
+    //% block="current (mA)"
     //% weight=80
-    //% group="讀取"
+    //% group="Read"
     export function current(): number {
         if (!initialized) init()
         let raw = readRegister(REG_CURRENT)
@@ -261,12 +229,12 @@ namespace INA226 {
     }
 
     /**
-     * 計算電阻
+     * Calculate resistance
      */
     //% blockId=ina226_resistance
-    //% block="電阻 (Ω)"
+    //% block="resistance (Ω)"
     //% weight=70
-    //% group="讀取"
+    //% group="Read"
     export function resistance(): number {
         let v = voltage()
         let i = current()
@@ -276,12 +244,12 @@ namespace INA226 {
     }
 
     /**
-     * 讀取功率
+     * Read power
      */
     //% blockId=ina226_power
-    //% block="功率 (mW)"
+    //% block="power (mW)"
     //% weight=75
-    //% group="讀取"
+    //% group="Read"
     export function power(): number {
         if (!initialized) init()
         let raw = readRegister(REG_POWER)
@@ -289,24 +257,24 @@ namespace INA226 {
     }
 
     /**
-     * 檢查感測器連接
+     * Check if sensor is connected
      */
     //% blockId=ina226_is_connected
-    //% block="INA226 已連接"
+    //% block="INA226 is connected"
     //% weight=60
-    //% group="工具"
+    //% group="Utility"
     export function isConnected(): boolean {
         let config = readRegister(REG_CONFIG)
         return config != 0 && config != 0xFFFF
     }
 
     /**
-     * 重置感測器
+     * Reset sensor
      */
     //% blockId=ina226_reset
-    //% block="重置 INA226"
+    //% block="reset INA226"
     //% weight=50
-    //% group="工具"
+    //% group="Utility"
     export function reset(): void {
         writeRegister(REG_CONFIG, 0x8000)
         basic.pause(10)
@@ -314,12 +282,12 @@ namespace INA226 {
     }
 
     /**
-     * 讀取所有數值
+     * Read all values
      */
     //% blockId=ina226_read_all
-    //% block="讀取所有數值"
+    //% block="read all values"
     //% weight=65
-    //% group="讀取"
+    //% group="Read"
     export function readAll(): string {
         let v = voltage()
         let i = current()
