@@ -1,0 +1,21 @@
+{
+    "INA226|block": "INA226",
+    
+    "INA226.setPins|block": "設定 I2C 腳位 SDA $sda SCL $scl",
+    "INA226.useDefaultPins|block": "使用預設 I2C 腳位",
+    "INA226.init|block": "初始化 INA226 分流電阻 $shunt 歐姆 || I2C地址 $addr",
+    
+    "INA226.voltage|block": "電壓 (V)",
+    "INA226.shuntVoltage|block": "分流電壓 (mV)",
+    "INA226.current|block": "電流 (mA)",
+    "INA226.power|block": "功率 (mW)",
+    "INA226.resistance|block": "電阻 (Ω)",
+    "INA226.readAll|block": "讀取所有數值",
+    
+    "INA226.isConnected|block": "INA226 已連接",
+    "INA226.reset|block": "重置 INA226",
+
+    "{id:group}Setup": "設定",
+    "{id:group}Read": "讀取",
+    "{id:group}Utility": "工具"
+}
