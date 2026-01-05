@@ -1,0 +1,22 @@
+{
+    "name": "INA226",
+    "version": "1.0.0",
+    "description": "INA226 current and voltage sensor driver for micro:bit",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "main.ts",
+        "README.md"
+    ],
+    "testFiles": [],
+    "public": true,
+    "targetVersions": {
+        "target": "6.0.18",
+        "targetId": "microbit"
+    },
+    "supportedTargets": [
+        "microbit"
+    ]
+}
