@@ -1,6 +1,5 @@
 /**
  * INA226 電流電壓感測器擴展
- * 支援自定義 I2C 腳位
  */
 //% weight=100 color=#00A654 icon="\uf0e7" block="INA226"
 //% groups="['設定', '讀取', '工具']"
@@ -135,9 +134,6 @@ namespace INA226 {
         }
     }
 
-    /**
-     * 設定自定義 I2C 腳位
-     */
     //% blockId=ina226_set_pins
     //% block="設定 I2C 腳位 SDA %sda SCL %scl"
     //% sda.defl=DigitalPin.P1
@@ -154,9 +150,6 @@ namespace INA226 {
         pins.digitalWritePin(sclPin, 1)
     }
 
-    /**
-     * 使用預設 I2C 腳位
-     */
     //% blockId=ina226_use_default_pins
     //% block="使用預設 I2C 腳位"
     //% weight=99
@@ -165,9 +158,6 @@ namespace INA226 {
         useCustomPins = false
     }
 
-    /**
-     * 初始化 INA226 感測器
-     */
     //% blockId=ina226_init
     //% block="初始化 INA226 分流電阻 %shunt 歐姆 地址 %addr"
     //% shunt.defl=0.1
@@ -183,9 +173,6 @@ namespace INA226 {
         initialized = true
     }
 
-    /**
-     * 讀取電壓
-     */
     //% blockId=ina226_voltage
     //% block="電壓 (V)"
     //% weight=90
@@ -196,9 +183,6 @@ namespace INA226 {
         return Math.round((raw * 1.25 / 1000) * 100) / 100
     }
 
-    /**
-     * 讀取分流電壓
-     */
     //% blockId=ina226_shunt_voltage
     //% block="分流電壓 (mV)"
     //% weight=85
@@ -210,9 +194,6 @@ namespace INA226 {
         return Math.round((raw * 2.5 / 1000) * 100) / 100
     }
 
-    /**
-     * 讀取電流
-     */
     //% blockId=ina226_current
     //% block="電流 (mA)"
     //% weight=80
@@ -224,9 +205,6 @@ namespace INA226 {
         return Math.round((raw * 0.1) * 100) / 100
     }
 
-    /**
-     * 讀取功率
-     */
     //% blockId=ina226_power
     //% block="功率 (mW)"
     //% weight=75
@@ -237,9 +215,6 @@ namespace INA226 {
         return Math.round((raw * 2.5) * 100) / 100
     }
 
-    /**
-     * 計算電阻
-     */
     //% blockId=ina226_resistance
     //% block="電阻 (Ω)"
     //% weight=70
@@ -252,9 +227,6 @@ namespace INA226 {
         return Math.round(r * 10) / 10
     }
 
-    /**
-     * 讀取所有數值
-     */
     //% blockId=ina226_read_all
     //% block="讀取全部數值"
     //% weight=65
@@ -267,9 +239,6 @@ namespace INA226 {
         return "V:" + v + " I:" + i + " R:" + r + " P:" + p
     }
 
-    /**
-     * 檢查感測器連接
-     */
     //% blockId=ina226_is_connected
     //% block="INA226 已連接"
     //% weight=60
@@ -279,9 +248,6 @@ namespace INA226 {
         return config != 0 && config != 0xFFFF
     }
 
-    /**
-     * 重置感測器
-     */
     //% blockId=ina226_reset
     //% block="重置 INA226"
     //% weight=50
