@@ -1,14 +1,13 @@
 {
-    "name": "pxt-ina226",
-    "version": "1.2.0",
+    "name": "pxt-LSTLKKC",
+    "version": "1.3.0",
     "description": "INA226 電流電壓感測器擴展",
     "dependencies": {
         "core": "*"
     },
     "files": [
         "README.md",
-        "main.ts",
-        "_locales/zh-TW/INA226-strings.json"
+        "main.ts"
     ],
     "testFiles": [],
     "supportedTargets": [
